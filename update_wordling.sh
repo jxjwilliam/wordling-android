@@ -17,6 +17,10 @@ if [[ -z "${ANDROID_HOME:-}" ]]; then
 fi
 
 echo "[1/4] Exporting the active vocabulary from Turso..."
+PREVIOUS_VOCAB="$(mktemp "${TMPDIR:-/tmp}/wordling-termvault.XXXXXX")"
+trap 'rm -f "$PREVIOUS_VOCAB"' EXIT
+cp "$PROJECT_DIR/app/src/main/assets/termvault.txt" "$PREVIOUS_VOCAB"
+export WORDLING_PREVIOUS_VOCAB="$PREVIOUS_VOCAB"
 python3 export_termvault_from_turso.py
 
 echo "[2/4] Generating bundled speech audio..."

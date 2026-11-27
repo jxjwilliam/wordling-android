@@ -28,7 +28,7 @@ The full workflow reads the active English-to-Chinese vocabulary from Turso usin
 ./update_wordling.sh
 ```
 
-The workflow selects unarchived `en-to-zh` entries, sorted alphabetically. It uses macOS `say` (Samantha for English and Tingting for Mandarin) and FFmpeg; install FFmpeg with `brew install ffmpeg` if needed. Each entry produces one `app/src/main/assets/audio/wNNN.m4a` clip; `/` and `／` in Chinese meanings are omitted from speech. JDK 17 and Android SDK Platform 36 are needed to build the APK. Keep `.env.local` private; the workflow does not print or package its credentials.
+The workflow selects unarchived `en-to-zh` entries, sorted alphabetically. It reuses the audio for unchanged English–Chinese pairs, generates clips only for new or changed entries, and removes clips for deleted entries. Existing clips remain byte-for-byte unchanged when their vocabulary position stays the same; if the list order shifts, the clips are copied to the matching numbered positions without speech being regenerated. It uses macOS `say` (Samantha for English and Tingting for Mandarin) and FFmpeg; install FFmpeg with `brew install ffmpeg` if needed. Each entry has one `app/src/main/assets/audio/wNNN.m4a` clip; `/` and `／` in Chinese meanings are omitted from speech. JDK 17 and Android SDK Platform 36 are needed to build the APK. Keep `.env.local` private; the workflow does not print or package its credentials.
 
 ## 中文简介
 
