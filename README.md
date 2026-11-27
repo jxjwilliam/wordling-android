@@ -20,15 +20,15 @@ Requirements: JDK 17, Android SDK Platform 36, Android Build Tools 36.0.0.
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The app supports Android 8.0 (API 26) and newer.
 
-## Refresh vocabulary audio (macOS)
+## Refresh vocabulary and audio (macOS)
 
-After editing `app/src/main/assets/termvault.txt`, regenerate its bundled speech clips with:
+The full workflow reads the active English-to-Chinese vocabulary from Turso using `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the local `.env.local`, writes `app/src/main/assets/termvault.txt`, generates its speech clips, builds the debug APK, and copies it to `outputs/Wordling-debug.apk`:
 
 ```sh
-python3 regenerate_wordling_audio.py
+./update_wordling.sh
 ```
 
-The script uses macOS `say` (Samantha for English and Tingting for Mandarin) and FFmpeg. Install FFmpeg with `brew install ffmpeg` if needed. Each valid `English — 中文` line produces one `app/src/main/assets/audio/wNNN.m4a` clip; `/` and `／` in Chinese meanings are omitted from speech. Then rebuild the APK with `./gradlew assembleDebug`.
+The workflow selects unarchived `en-to-zh` entries, sorted alphabetically. It uses macOS `say` (Samantha for English and Tingting for Mandarin) and FFmpeg; install FFmpeg with `brew install ffmpeg` if needed. Each entry produces one `app/src/main/assets/audio/wNNN.m4a` clip; `/` and `／` in Chinese meanings are omitted from speech. JDK 17 and Android SDK Platform 36 are needed to build the APK. Keep `.env.local` private; the workflow does not print or package its credentials.
 
 ## 中文简介
 
