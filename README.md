@@ -4,7 +4,7 @@ A compact native Android app that randomly plays English vocabulary entries from
 
 ## Features
 
-- 486 English–Chinese terms from `termvault.txt`
+- English–Chinese terms loaded from `termvault.txt`
 - Random order without repeats until the current round finishes
 - English pronunciation followed by a Mandarin meaning
 - Bundled audio; no network, microphone, online translation, or runtime voice API
@@ -19,6 +19,16 @@ Requirements: JDK 17, Android SDK Platform 36, Android Build Tools 36.0.0.
 ```
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The app supports Android 8.0 (API 26) and newer.
+
+## Refresh vocabulary audio (macOS)
+
+After editing `app/src/main/assets/termvault.txt`, regenerate its bundled speech clips with:
+
+```sh
+python3 regenerate_wordling_audio.py
+```
+
+The script uses macOS `say` (Samantha for English and Tingting for Mandarin) and FFmpeg. Install FFmpeg with `brew install ffmpeg` if needed. Each valid `English — 中文` line produces one `app/src/main/assets/audio/wNNN.m4a` clip; `/` and `／` in Chinese meanings are omitted from speech. Then rebuild the APK with `./gradlew assembleDebug`.
 
 ## 中文简介
 
