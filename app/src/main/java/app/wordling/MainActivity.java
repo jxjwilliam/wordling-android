@@ -17,6 +17,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.io.BufferedReader;
@@ -69,49 +70,46 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER_HORIZONTAL);
-        page.setPadding(dp(25), dp(26), dp(25), dp(24));
+        page.setPadding(dp(20), dp(18), dp(20), dp(16));
         page.setBackgroundColor(BG);
 
         TextView brand = text("WORDLING  ·  词汇听力", 13, BLUE, true);
         brand.setLetterSpacing(.06f);
-        page.addView(brand, lp(-1, -2, 0, 0, 0, 26));
-        page.addView(text("听一听，记住它。", 28, INK, true), lp(-1, -2, 0, 0, 0, 8));
-        page.addView(text("打开就开始，随机听 termvault 词库", 14, MUTED, false), lp(-1, -2, 0, 0, 0, 24));
+        page.addView(brand, lp(-1, -2, 0, 0, 0, 16));
+        page.addView(text("听一听，记住它。", 26, INK, true), lp(-1, -2, 0, 0, 0, 6));
+        page.addView(text("打开就开始，随机听 termvault 词库", 14, MUTED, false), lp(-1, -2, 0, 0, 0, 16));
 
+        ScrollView cardScroll = new ScrollView(this);
+        cardScroll.setFillViewport(true);
+        cardScroll.setClipToPadding(false);
+        cardScroll.setVerticalScrollBarEnabled(false);
+        cardScroll.setBackground(rounded(Color.WHITE, 24, Color.rgb(229, 235, 243), 1));
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER);
-        card.setPadding(dp(18), dp(25), dp(18), dp(25));
-        card.setBackground(rounded(Color.WHITE, 24, Color.rgb(229, 235, 243), 1));
-        page.addView(card, new LinearLayout.LayoutParams(-1, 0, 1));
+        card.setPadding(dp(16), dp(18), dp(16), dp(18));
+        cardScroll.addView(card, new ScrollView.LayoutParams(-1, -2));
+        page.addView(cardScroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         countView = text("随机词汇", 13, BLUE, true);
         countView.setGravity(Gravity.CENTER);
-        card.addView(countView, lp(-1, -2, 0, 0, 0, 32));
+        card.addView(countView, lp(-1, -2, 0, 0, 0, 14));
         wordView = text("customer", 34, INK, true);
         wordView.setGravity(Gravity.CENTER);
-        wordView.setMaxLines(2);
-        wordView.setAutoSizeTextTypeUniformWithConfiguration(16, 34, 1, TypedValue.COMPLEX_UNIT_SP);
+        wordView.setAutoSizeTextTypeUniformWithConfiguration(15, 32, 1, TypedValue.COMPLEX_UNIT_SP);
         card.addView(wordView, lp(-1, -2, 0, 0, 0, 12));
-        TextView englishHint = text("英文发音", 13, MUTED, false);
-        englishHint.setGravity(Gravity.CENTER);
-        card.addView(englishHint, lp(-1, -2, 0, 0, 0, 30));
 
         View divider = new View(this);
         divider.setBackgroundColor(Color.rgb(235, 239, 245));
-        card.addView(divider, lp(-1, 1, 20, 0, 20, 25));
+        card.addView(divider, lp(-1, 1, 20, 8, 20, 12));
         meaningView = text("客户", 25, BLUE, true);
         meaningView.setGravity(Gravity.CENTER);
-        meaningView.setMaxLines(2);
-        meaningView.setAutoSizeTextTypeUniformWithConfiguration(14, 25, 1, TypedValue.COMPLEX_UNIT_SP);
-        card.addView(meaningView, lp(-1, -2, 0, 0, 0, 8));
-        TextView chineseHint = text("中文意思", 13, MUTED, false);
-        chineseHint.setGravity(Gravity.CENTER);
-        card.addView(chineseHint, lp(-1, -2, 0, 0, 0, 8));
+        meaningView.setAutoSizeTextTypeUniformWithConfiguration(14, 24, 1, TypedValue.COMPLEX_UNIT_SP);
+        card.addView(meaningView, lp(-1, -2, 0, 0, 0, 4));
 
         statusView = text("本地音频 · 自动播放", 13, MUTED, false);
         statusView.setGravity(Gravity.CENTER);
-        page.addView(statusView, lp(-1, dp(42), 0, 12, 0, 8));
+        page.addView(statusView, lp(-1, dp(38), 0, 8, 0, 4));
 
         LinearLayout controls = new LinearLayout(this);
         controls.setGravity(Gravity.CENTER);
@@ -133,11 +131,11 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(0, dp(50), 1);
         nextLp.leftMargin = dp(6);
         controls.addView(next, nextLp);
-        page.addView(controls, lp(-1, dp(50), 0, 0, 0, 8));
+        page.addView(controls, lp(-1, dp(50), 0, 0, 0, 6));
 
         TextView footer = text("共 " + deck.size() + " 条 · termvault 离线词库 · 耳机可控制", 12, MUTED, false);
         footer.setGravity(Gravity.CENTER);
-        page.addView(footer, lp(-1, dp(30), 0, 4, 0, 0));
+        page.addView(footer, lp(-1, dp(26), 0, 4, 0, 0));
         setContentView(page);
     }
 
