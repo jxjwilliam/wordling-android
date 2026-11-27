@@ -2,6 +2,8 @@
     <application
         android:allowBackup="false"
         android:label="词汇听力"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         >
         <activity

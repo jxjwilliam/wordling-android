@@ -10,3 +10,4 @@ outputs/Wordling-source.zip
 outputs/Wordling-demo.png
 outputs/Wordling-paused-demo.png
 .DS_Store
+.env.*
