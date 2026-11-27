@@ -7,6 +7,7 @@ A compact native Android app that randomly plays English vocabulary entries from
 - English–Chinese terms loaded from `termvault.txt`
 - Random order without repeats until the current round finishes
 - English pronunciation followed by a Mandarin meaning
+- The vocabulary card adapts to smaller screens and large text; long word pairs can scroll while playback controls remain visible
 - Bundled audio; no network, microphone, online translation, or runtime voice API
 - Play/pause, replay, next/previous controls in the app, on supported headphones, and through Android media controls
 
@@ -32,4 +33,4 @@ The workflow selects unarchived `en-to-zh` entries, sorted alphabetically. It re
 
 ## 中文简介
 
-Wordling 是一个离线 Android 词汇听力应用。它从内置的 `termvault.txt` 中随机播放英文词条和普通话释义。词库与发音音频均随应用安装；支持耳机和锁屏媒体控制。
+Wordling 是一个离线 Android 词汇听力应用。它从内置的 `termvault.txt` 中随机播放英文词条和普通话释义。词库卡片会适配较小屏幕和较大字体；内容较长时可以在卡片内滚动，播放控制仍保持可见。词库与发音音频均随应用安装；支持耳机和锁屏媒体控制。
